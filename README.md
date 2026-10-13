@@ -1,4 +1,4 @@
-# Longlight
+# Thornfield
 
 A demo landing page for a fictional wedding venue: a barn and five acres in Woodinville, WA.
 The hero follows a sample couple's wedding day as you scroll, ten stops from getting ready at

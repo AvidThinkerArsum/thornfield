@@ -95,23 +95,23 @@ const ownersShort = "Maren and Tom";
 const town = "Woodinville";
 
 export const site = {
-  name: "Longlight",
+  name: "Thornfield",
   kind: "A barn and five acres",
   town,
   state: "WA",
   lat: 47.7543,
   lon: -122.1635,
   timeZone: "America/Los_Angeles",
-  address: "18400 NE Longlight Lane",
+  address: "18400 NE Thornfield Lane",
   phone: "(425) 555-0148",
-  email: "hello@longlight.example",
+  email: "hello@thornfield.example",
   owners: "Maren & Tom Ekholm",
   ownersShort,
 
   /** Shows the "Unofficial concept" banner and tags every figure and claim "sample". */
   showConceptBanner: false,
   /**
-   * True only for the Longlight demo, which is an invented venue. Set it to false when
+   * True only for the Thornfield demo, which is an invented venue. Set it to false when
    * the name above is a real business: the footer stops calling it fictional, and the
    * stock owner portrait gives way to a "your photo here" placeholder.
    */

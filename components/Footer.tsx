@@ -17,7 +17,7 @@ const CREDITS: { key: keyof typeof site.photos; what: string }[] = [
 
 const link = "underline decoration-linen/25 underline-offset-2 hover:text-linen";
 
-// What the page says about itself depends on who it's for: the Longlight demo is an
+// What the page says about itself depends on who it's for: the Thornfield demo is an
 // invented venue; a concept for a real venue must not call that venue fictional; a live
 // page (flag off) says nothing about samples at all.
 const ABOUT = site.fictional
