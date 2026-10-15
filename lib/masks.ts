@@ -195,7 +195,7 @@ function compute(): Promise<Masks> {
     const src = new URL(site.photos.hero.src, window.location.href).href;
     const url = URL.createObjectURL(new Blob([WORKER], { type: "text/javascript" }));
     const worker = new Worker(url);
-    performance.mark("longlight:masks-start");
+    performance.mark("thornfield:masks-start");
     let settled = false;
     const done = (m: Masks) => {
       if (settled) return;
@@ -203,7 +203,7 @@ function compute(): Promise<Masks> {
       clearTimeout(timer);
       worker.terminate();
       URL.revokeObjectURL(url);
-      performance.measure("longlight:masks", "longlight:masks-start");
+      performance.measure("thornfield:masks", "thornfield:masks-start");
       resolve(m);
     };
     // Never wait forever: without masks the sky layers stay off and the windows use a plain

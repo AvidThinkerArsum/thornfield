@@ -69,7 +69,7 @@ const INTRO_LINE = `Scroll through their day, from ${STOPS[0].label.toLowerCase(
 /** Where a stop's focal point lands in the frame (fractions of the viewport). */
 const CAMERA_TARGET = { d: [0.5, 0.46] as [number, number], m: [0.5, 0.42] as [number, number] };
 const LAST_TIME = STOPS[STOPS.length - 1].time;
-export const TONE_EVENT = "longlight:tone";
+export const TONE_EVENT = "thornfield:tone";
 
 function useFrameSize(ref: React.RefObject<HTMLElement | null>) {
   const w = useMotionValue(1440);

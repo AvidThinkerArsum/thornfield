@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { scrollToId } from "@/components/Booking";
 
-const TONE_EVENT = "longlight:tone";
+const TONE_EVENT = "thornfield:tone";
 
 const LINKS = [
   ["dates", "Dates"],
