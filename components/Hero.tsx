@@ -21,7 +21,6 @@ import { Scenes, useRich } from "@/components/stage/Scenes";
 import { BokehStrand, RUNS } from "@/components/Bulbs";
 import { Odometer } from "@/components/Odometer";
 import { Sample } from "@/components/ui/Sample";
-import { Words } from "@/components/ui/Reveal";
 import { scrollToId } from "@/components/Booking";
 import { site } from "@/lib/site";
 import { CLOSE_AT, FEATURED, LANDING_END, STEP, STOPS, SUNSET, clockAt, focusAt, type Stop } from "@/lib/day";
@@ -29,9 +28,8 @@ import { cameraTransform } from "@/lib/camera";
 import { useMasks } from "@/lib/masks";
 import { useLightFromClock, useLightPreset } from "@/lib/useLight";
 import { useReduce } from "@/lib/useReduce";
-import { DAY_NAMES, dayOf, openCount } from "@/lib/availability";
+import { DAY_NAMES, dayOf, money, openCount } from "@/lib/availability";
 import { useAvailability } from "@/lib/useAvailability";
-import { clockLabel } from "@/lib/sun";
 
 // On phones the clock sits on the sky, so it follows the sky: ink by day, linen at dusk.
 const TONE_TEXT =
@@ -57,11 +55,6 @@ const INTRO_OUT: [number, number] = [0.048, 0.062];
 const FEATURED_DAY = dayOf(site.featuredDate) ?? "sat";
 const SUNSET_LINE = `Sunset, ${FEATURED.weekday} ${FEATURED.month} ${FEATURED.day}: ${SUNSET.label}`;
 const FIRST_TIME = STOPS[0].time;
-/** When the rooms open: the one start time the page uses ("10 am"). */
-const DOORS = (() => {
-  const [h, m] = site.hours.start.split(":").map(Number);
-  return clockLabel(h * 60 + m).replace(":00", "");
-})();
 /** The featured couple's day, from the same config the estimate opens on. */
 const FACTS = `${FEATURED.weekdayLong}, ${FEATURED.month} ${FEATURED.day}, ${FEATURED.year} · ${site.featuredGuests} guests · ${site.name}, ${site.town}`;
 const FACTS_SHORT = `${FEATURED.weekday}, ${FEATURED.month} ${FEATURED.day} · ${site.featuredGuests} guests`;
@@ -113,31 +106,44 @@ function SunsetPill({ onDark = false }: { onDark?: boolean }) {
   );
 }
 
+/** The cheapest weekend on the price list, for the promise ("weekends from $5,400"). */
+const FROM_PRICE = Math.min(...(["peak", "shoulder", "winter"] as const).flatMap((s) => Object.values(site.pricing[s])));
+
+/**
+ * The first screen: the venue's name, the promise and "Check a date", as plain text in the
+ * static HTML (a CSS rise, no script), so it reads before the photos have arrived.
+ */
 function Headline() {
+  const [a, b] = site.promise.headline;
   return (
-    <div className="relative max-w-[640px]">
-      <div aria-hidden className="absolute -inset-x-16 -inset-y-14 -z-10 rounded-[50%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(243,236,225,0.62),rgba(243,236,225,0)_68%)] blur-2xl" />
-      <p className="eyebrow text-ink/75">
-        {site.kind} · one wedding a day
+    <div className="relative max-w-[660px]">
+      <div aria-hidden className="absolute -inset-x-16 -inset-y-14 -z-10 rounded-[50%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(243,236,225,0.7),rgba(243,236,225,0)_68%)] blur-2xl" />
+      <p className="eyebrow hero-rise text-ink/80">
+        {site.name}
+        <span className="hidden sm:inline"> · {site.kind.toLowerCase()}</span> · {site.town}, {site.state}
         <Sample />
       </p>
-      <h1 className="display hero-h1 mt-3 leading-[0.92] text-ink sm:mt-4">
-        <Words text="The light stays" />
+      <h1 className="display hero-h1 hero-rise mt-3 leading-[0.92] text-ink [animation-delay:60ms] sm:mt-4">
+        {a}
         <br />
-        <Words italic="late" delay={0.22} /> <Words text="here." delay={0.3} />
+        <em className="text-ink-2">{b}</em>
       </h1>
-      <p className="mt-4 max-w-[400px] text-[15px] font-medium leading-relaxed text-ink/85 sm:mt-5 sm:text-base">
-        {site.town}, {site.state}. From {DOORS} until the last sparkler, the place is yours.
+      <p className="hero-rise mt-4 max-w-[430px] text-[15px] font-medium leading-relaxed text-ink/90 [animation-delay:140ms] sm:mt-5 sm:text-base">
+        <span className="sm:hidden">{site.promise.lineShort}</span>
+        <span className="hidden sm:inline">{site.promise.line}</span> <span className="font-bold text-ink">Weekends from {money(FROM_PRICE)}.</span>
         <Sample />
       </p>
-      <div className="mt-5 sm:mt-6">
-        <SunsetPill />
+      <div className="hero-rise mt-5 flex flex-wrap items-center gap-3 [animation-delay:200ms] sm:mt-6">
+        <CheckButton onDark={false} label="Check a date" className="min-h-[44px]" />
+        <div className="hidden sm:block">
+          <SunsetPill />
+        </div>
       </div>
     </div>
   );
 }
 
-function CheckButton({ onDark = true, className = "" }: { onDark?: boolean; className?: string }) {
+function CheckButton({ onDark = true, className = "", label = "Check your date" }: { onDark?: boolean; className?: string; label?: string }) {
   return (
     <a
       href="#dates"
@@ -145,9 +151,9 @@ function CheckButton({ onDark = true, className = "" }: { onDark?: boolean; clas
         e.preventDefault();
         scrollToId("dates");
       }}
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[14px] font-semibold transition ${onDark ? "bg-linen text-ink hover:bg-white" : "bg-ink text-linen"} ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[14px] font-semibold transition ${onDark ? "bg-linen text-ink hover:bg-white" : "bg-ink text-linen shadow-[0_10px_24px_-12px_rgba(31,58,46,0.7)] hover:bg-ink-2"} ${className}`}
     >
-      Check your date <span aria-hidden>↓</span>
+      {label} <span aria-hidden>↓</span>
     </a>
   );
 }
@@ -395,7 +401,7 @@ function ScrollHero() {
         my.set(e.clientY / window.innerHeight - 0.5);
       }}
     >
-      <div ref={frame} data-tone="light" className="group sticky top-0 h-svh w-full overflow-hidden bg-ink">
+      <div ref={frame} data-tone="light" className="group sticky top-0 h-svh w-full overflow-hidden bg-ink bg-[linear-gradient(180deg,#d8dcdb_0%,#e6e6e0_55%,#c3c9b9_68%,#6d8759_74%,#4b6640_100%)]">
         <motion.div style={{ x, y, scale, originX: 0, originY: 0, visibility: barnShown }} className="absolute left-0 top-0">
           <Stage light={light} masks={masks} eager />
         </motion.div>
@@ -523,18 +529,19 @@ function StillHero() {
         <div className="hero-landing absolute left-5 right-5 sm:left-10">
           <div className="max-w-[640px]">
             <p className="eyebrow text-linen/80">
-              {site.kind} · one wedding a day
+              {site.name} · {site.kind.toLowerCase()} · {site.town}, {site.state}
               <Sample />
             </p>
             <h1 className="display hero-h1 mt-3 leading-[0.92] text-linen sm:mt-4">
-              The light stays
+              {site.promise.headline[0]}
               <br />
-              <em className="text-amber">late</em> here.
+              <em className="text-amber">{site.promise.headline[1]}</em>
             </h1>
-            <p className="mt-4 max-w-[420px] text-[15px] font-medium leading-relaxed text-linen/85 sm:mt-5 sm:text-base">
-              {site.town}, {site.state}. This is {frameTime} on a {FEATURED.month} {FEATURED.weekdayLong}.
+            <p className="mt-4 max-w-[430px] text-[15px] font-medium leading-relaxed text-linen/85 sm:mt-5 sm:text-base">
+              {site.promise.line} <span className="font-bold text-linen">Weekends from {money(FROM_PRICE)}.</span> Pictured: {frameTime} on a {FEATURED.month} {FEATURED.weekdayLong}.
             </p>
-            <div className="mt-5 sm:mt-6">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
+              <CheckButton label="Check a date" className="min-h-[44px]" />
               <SunsetPill onDark />
             </div>
           </div>

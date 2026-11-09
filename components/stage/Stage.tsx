@@ -81,6 +81,12 @@ const layer = "pointer-events-none absolute inset-0";
 const GRAIN =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 
+/**
+ * What shows before the photo arrives: the photo's own overcast sky, a pale facade band and
+ * the lawn, in flat colour, so the hero's ink headline reads on the first paint.
+ */
+const PLACEHOLDER = "linear-gradient(180deg,#d8dcdb 0%,#e3e4df 40%,#eceae4 58%,#c3c9b9 68%,#7f966a 73%,#5d7a4b 86%,#4b6640 100%)";
+
 export const Stage = memo(function Stage({ light, masks, eager = false }: { light: LightMV; masks: Masks | null; eager?: boolean }) {
   const src = site.photos.hero.src;
   const sky = H.hasSky && masks?.ok ? masks.sky : null;
@@ -96,7 +102,7 @@ export const Stage = memo(function Stage({ light, masks, eager = false }: { ligh
     <div className="relative overflow-hidden" style={{ width: W0, height: H0 }}>
     {/* Everything that blends lives in one isolated group that never animates inside, so the
         browser can keep it as a finished picture; the sparklers fizz on top, outside it. */}
-    <div className="absolute inset-0 isolate overflow-hidden bg-[#1f3a2e]">
+    <div className="absolute inset-0 isolate overflow-hidden bg-[#1f3a2e]" style={eager ? { background: PLACEHOLDER } : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}

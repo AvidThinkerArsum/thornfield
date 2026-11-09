@@ -117,6 +117,17 @@ export const site = {
    */
   fictional: true,
 
+  /**
+   * The first screen: the promise (two lines, the second set in italic) and the line under
+   * it. Shown as plain text from the first paint, before any photo has arrived.
+   */
+  promise: {
+    headline: ["One barn.", "Your whole day."] as [string, string],
+    line: "Getting ready in the loft at 1, vows on the lawn, sparklers down the front walk after sunset. Five acres in Woodinville, WA, and one wedding a day.",
+    /** Phones: the same promise, short enough to sit above the barn's gable. */
+    lineShort: "Getting ready to sparklers, on five acres. One wedding a day.",
+  },
+
   /** The Saturday the hero is set on: the featured couple's date, and the estimate's opening date. */
   featuredDate: "2027-06-19",
   /** The featured couple's head count: the hero intro and the estimate's opening guest count. */
