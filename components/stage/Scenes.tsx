@@ -143,8 +143,20 @@ function ShotLayer({
   return (
     <motion.div style={{ opacity, visibility }} className="absolute inset-0 overflow-hidden">
       <motion.div style={{ x, y, scale, originX: 0, originY: 0, width: still.w, height: still.h }} className="absolute left-0 top-0">
+        {/* the first scene's opening still is next after the barn; the rest wait their turn */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={img} src={src} alt="" width={still.w} height={still.h} decoding="async" draggable={false} onLoad={done} className="absolute inset-0 h-full w-full select-none" />
+        <img
+          ref={img}
+          src={src}
+          alt=""
+          width={still.w}
+          height={still.h}
+          decoding="async"
+          fetchPriority={j === 0 ? "high" : "low"}
+          draggable={false}
+          onLoad={done}
+          className="absolute inset-0 h-full w-full select-none"
+        />
         {clip ? <Clip src={clip} s={s} p={p} opacity={opacity} /> : null}
       </motion.div>
     </motion.div>

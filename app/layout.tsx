@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { site } from "@/lib/site";
 import { clockLabel } from "@/lib/sun";
+import { Preload } from "@/components/Preload";
 
 const [h0, m0] = site.hours.start.split(":").map(Number);
 /** When the rooms open ("10 am"): the page's one start time. */
@@ -29,7 +30,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${instrument.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Preload />
+        {children}
+      </body>
     </html>
   );
 }

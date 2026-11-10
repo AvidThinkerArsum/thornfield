@@ -68,6 +68,9 @@ function useFrameSize(ref: React.RefObject<HTMLElement | null>) {
   const w = useMotionValue(1440);
   const h = useMotionValue(900);
   const [mobile, setMobile] = useState(false);
+  // False until the frame has been measured: the scenes wait for it, so a phone never starts
+  // fetching the desktop-sized still it would swap out a moment later.
+  const [sized, setSized] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -76,13 +79,14 @@ function useFrameSize(ref: React.RefObject<HTMLElement | null>) {
       w.set(r.width);
       h.set(r.height);
       setMobile(r.width < 768);
+      setSized(true);
     };
     on();
     const ro = new ResizeObserver(on);
     ro.observe(el);
     return () => ro.disconnect();
   }, [ref, w, h]);
-  return { w, h, mobile };
+  return { w, h, mobile, sized };
 }
 
 export function Hero() {
@@ -294,7 +298,7 @@ function RailTick({ p, stop, left, align }: { p: MotionValue<number>; stop: Stop
 function ScrollHero() {
   const ref = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const { w, h, mobile } = useFrameSize(frame);
+  const { w, h, mobile, sized } = useFrameSize(frame);
   const masks = useMasks();
   const rich = useRich(mobile);
   // How much of the frame the scenes cover: at 1 the barn underneath isn't drawn at all.
@@ -407,7 +411,7 @@ function ScrollHero() {
         </motion.div>
 
         {/* the day, in scenes, over the barn */}
-        <Scenes p={p} w={w} h={h} mobile={mobile} rich={rich} target={mobile ? CAMERA_TARGET.m : CAMERA_TARGET.d} cover={cover} />
+        {sized ? <Scenes p={p} w={w} h={h} mobile={mobile} rich={rich} target={mobile ? CAMERA_TARGET.m : CAMERA_TARGET.d} cover={cover} /> : null}
         <motion.div
           aria-hidden
           style={{ opacity: topShade }}
