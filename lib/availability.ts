@@ -73,12 +73,12 @@ export function estimate(entry: { date: string; day: Day }, guests: number) {
   ];
   const extra = Math.max(0, guests - P.includedGuests);
   if (extra > 0) lines.push({ label: `${extra} extra guests (${P.includedGuests} included)`, amount: extra * P.perGuest, note: `${money(P.perGuest)} each` });
-  lines.push({ label: `Tables, chairs & linens for ${guests}`, amount: 0 });
-  lines.push({ label: "Day-of coordinator", amount: 0 });
+  const E = site.estimate;
+  for (const inc of E.included) lines.push({ label: inc.replace("{guests}", String(guests)), amount: 0 });
   const attendants = Math.max(1, Math.ceil(guests / P.guestsPerAttendant));
-  lines.push({ label: `Parking attendant${attendants > 1 ? "s" : ""} (${attendants})`, amount: attendants * P.attendant });
-  if (guests > P.securityOver) lines.push({ label: "Licensed security", amount: P.security, note: `over ${P.securityOver} guests` });
-  lines.push({ label: "Cleaning & haul-away", amount: P.cleaning });
+  lines.push({ label: `${E.attendant}${attendants > 1 ? "s" : ""} (${attendants})`, amount: attendants * P.attendant });
+  if (guests > P.securityOver) lines.push({ label: E.security, amount: P.security, note: `over ${P.securityOver} guests` });
+  lines.push({ label: E.cleaning, amount: P.cleaning });
   const total = lines.reduce((s, l) => s + l.amount, 0);
   return { lines, total };
 }

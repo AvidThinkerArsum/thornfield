@@ -12,7 +12,7 @@ const TONE_EVENT = "thornfield:tone";
 const LINKS = [
   ["dates", "Dates"],
   ["grounds", "Grounds"],
-  ["six-days", "Six days"],
+  ["six-days", "Other days"],
   ["people", "People"],
 ] as const;
 

@@ -476,51 +476,65 @@ export const site = {
   parking,
 
   /**
-   * "The other six days" — each relights the hero and filters the checker. `sunsetOn` says
-   * whose sunset `when` is keyed to (the featured date, or `winterDate`); `caption` may use
-   * {month} (the featured month), {after} (minutes after sunset), {date} and {sunset}.
+   * "Not every wedding is a Saturday": Thornfield's three other ways to have the place. Each
+   * relights the hero and filters the checker. `sunsetOn` says whose sunset `when` is keyed
+   * to (the featured date, or `winterDate`); `caption` may use {month} (the featured month),
+   * {after} (minutes after sunset), {date} and {sunset}. `includes` is what comes with it.
    */
   packages: [
     {
       id: "friday",
-      name: "Friday blue hour",
+      name: "The Friday Run",
       short: "Friday",
       light: "friday" as const,
       when: { sunset: 25 } as ClockTime,
       sunsetOn: "featured" as const,
       caption: "A {month} Friday, {after} minutes after sunset",
       filter: { day: "fri" as const, season: "all" as const },
-      cta: "See Fridays",
-      perk: "Your rehearsal dinner on the porch the night before, on us.",
-      note: "Same doors, same bulbs, same music curfew as Saturday.",
+      cta: "Friday dates",
+      perk: "The same run of show as a Saturday, a quieter lane, and the rehearsal the night before is part of it.",
+      includes: ["Thursday 6 pm rehearsal on the lawn", "Lane luminaries lit at dusk", "Saturday's hours and curfew"],
+      note: "Most Friday couples book 9 to 12 months out.",
     },
     {
       id: "sunday",
-      name: "Sunday brunch",
+      name: "Sunday Long Table",
       short: "Sunday",
       light: "morning" as const,
       when: "10:30" as ClockTime,
       sunsetOn: "featured" as const,
       caption: "Sunday morning, doors at 10",
       filter: { day: "sun" as const, season: "all" as const },
-      cta: "See Sundays",
-      perk: "Doors at 10, out by 4, and the coffee cart is ours.",
-      note: "Morning light comes straight through the loft window.",
+      cta: "Sunday dates",
+      perk: "Vows at 11 under the loft window, then one long lunch down the orchard rows. Everyone's home before dark.",
+      includes: ["The orchard long table, set for 60", "Coffee and cider cart from 10", "Doors 10 to 5"],
+      note: "Built for 60 to 120 guests and small children.",
     },
     {
       id: "winter",
-      name: "Winter",
+      name: "Stove Season",
       short: "Winter",
       light: "winter" as const,
       when: { sunset: 22 } as ClockTime,
       sunsetOn: "winter" as const,
       caption: "Sunset {date}: {sunset}",
       filter: { day: "all" as const, season: "winter" as const },
-      cta: "See winter dates",
-      perk: "The windows are lit before dinner. Wood stove, wool blankets, cider on the porch.",
+      cta: "Stove Season dates",
+      perk: "Vows by the wood stove at 3:30, dinner by lamplight at 5. Every window in the barn is lit before your guests sit down.",
+      includes: ["Wood stove lit from noon", "Wool blankets on every bench", "Hot cider on the porch"],
       note: "Any weekend, November through March.",
     },
   ],
+  /**
+   * What the estimate lists at no charge, and what it calls the paid lines. {guests} is the
+   * head count on the slider.
+   */
+  estimate: {
+    included: ["Harvest tables, cross-back chairs and linens for {guests}", "Your run of show, written with Maren", "The rain plan in the hall, no fee"],
+    attendant: "Lane attendant",
+    security: "Licensed security",
+    cleaning: "Reset & haul-away",
+  },
   /** "Walk the grounds": the five spaces, in the order the day uses them (`photos.aerial` sits by the site plan). */
   spaces: [
     {
@@ -638,8 +652,11 @@ export const site = {
       answer: `Tables and chairs for ${pricing.maxGuests}, linens, the bulbs, a day-of coordinator, setup, breakdown and cleaning. Not included: food, drink, flowers, and you.`,
     },
   ],
+  /** Midweek: the barn for planning days, team suppers and workshops. */
   offsite: {
-    line: "Tuesday to Thursday, 9 to 5, up to 60 people. The long table, a projector, Wi-Fi that reaches the orchard, and lunch from anyone you like.",
+    name: "Midweek at the barn",
+    line: "Tuesday to Thursday, 9 to 5, up to 60. Planning days, team suppers, a workshop in the loft. The orchard long table, a projector, and Wi-Fi out to the far fence.",
+    cta: "Ask about a midweek day",
   },
 } as const;
 

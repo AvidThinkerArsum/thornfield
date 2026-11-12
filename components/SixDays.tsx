@@ -1,7 +1,8 @@
 "use client";
 
-// "The other six days." The hero photo relit as a Friday blue hour, a Sunday brunch, or a
-// winter evening, each with its own price and perk, each filtering the date checker.
+// "Not every wedding is a Saturday." The hero photo relit for the Friday Run, the Sunday
+// Long Table and Stove Season, each with its own price, schedule and what comes with it,
+// each filtering the date checker.
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
@@ -51,14 +52,14 @@ export function SixDays() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-10">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <p className="eyebrow text-amber">Friday to Thursday</p>
+            <p className="eyebrow text-amber">Fridays, Sundays, the stove season</p>
             <h2 id="six-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-              <Words text="The other" /> <Words italic="six days." delay={0.2} />
+              <Words text="Not every wedding" /> <Words italic="is a Saturday." delay={0.2} />
             </h2>
           </div>
           <Rise>
             <p className="max-w-[500px] text-[16px] leading-relaxed text-linen/75">
-              A {FEATURED.month} Saturday is one day a week, four months a year. The rest of the calendar is quieter, cheaper, and lit just as well. Same barn, same photograph, different hour.
+              {FEATURED.month} Saturdays go first, often fourteen months out. These are the other three ways to have the whole place, each with its own schedule and its own price. Tap one and the barn changes to that hour.
             </p>
           </Rise>
         </div>
@@ -121,6 +122,16 @@ export function SixDays() {
                       <Sample />
                     </p>
                     {on ? (
+                      <ul className="mt-3 space-y-1 border-t border-ink/10 pt-3 text-[13px] font-semibold text-ink/75">
+                        {p.includes.map((x) => (
+                          <li key={x} className="flex items-baseline gap-2">
+                            <span aria-hidden className="text-rose">+</span>
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {on ? (
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                         <span className="text-[12px] text-ink/55">
                           {p.note}
@@ -139,7 +150,7 @@ export function SixDays() {
                             if (hit) setDate(hit.date);
                             scrollToId("dates");
                           }}
-                          className="rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-linen"
+                          className="min-h-[44px] rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-linen"
                         >
                           {p.cta} ↑
                         </button>
@@ -155,15 +166,22 @@ export function SixDays() {
         <Rise className="mt-5">
           <div className="grid gap-4 rounded-[22px] border border-linen/15 p-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:p-7">
             <p className="display text-[1.9rem] leading-none">
-              Weekday offsites <span className="italic text-amber">from {money(site.pricing.weekday)}</span>
+              {site.offsite.name} <span className="italic text-amber">from {money(site.pricing.weekday)}</span>
               <Sample />
             </p>
             <p className="text-[14px] leading-relaxed text-linen/70">
               {site.offsite.line}
               <Sample />
             </p>
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent("A weekday offsite")}`} className="justify-self-start rounded-full border border-linen/40 px-4 py-2 text-[13px] font-bold hover:bg-linen hover:text-ink">
-              Ask about a weekday →
+            <a
+              href="#hold"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("hold");
+              }}
+              className="inline-flex min-h-[44px] items-center justify-self-start rounded-full border border-linen/40 px-4 py-2 text-[13px] font-bold hover:bg-linen hover:text-ink"
+            >
+              {site.offsite.cta} →
             </a>
           </div>
         </Rise>
