@@ -70,17 +70,17 @@ export function SitePlan({ route, active, compact = false, className = "" }: { r
   const mx = useTransform(route, (v) => (pointAt(v)[0] / W) * 100 + "%");
   const my = useTransform(route, (v) => (pointAt(v)[1] / H) * 100 + "%");
   const labels: [number, number, string, "start" | "middle" | "end"][] = [
-    [320, 128, "loft", "middle"],
-    [320, 346, "lawn", "middle"],
-    [530, 290, "orchard", "middle"],
-    [320, 215, "hall", "middle"],
+    [320, 128, site.spaces[0].short, "middle"],
+    [320, 346, site.spaces[1].short, "middle"],
+    [530, 290, site.spaces[2].short, "middle"],
+    [320, 215, site.spaces[3].short, "middle"],
     // (below the terrace: its top-left corner holds the aerial photo)
-    [148, 254, "terrace", "middle"],
+    [148, 254, site.spaces[4].short, "middle"],
   ];
   const ink = "#1f3a2e";
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" role="img" aria-label={`Site plan of ${site.name}: the barn, the front lawn, the orchard, the west terrace and the lane, with the tour route`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" role="img" aria-label={`Site plan of ${site.name}: the barn with ${site.spaces.map((x) => x.name.toLowerCase()).join(", ")}, and the lane, with the tour route`}>
         <defs>
           <pattern id="gravel" width="6" height="6" patternUnits="userSpaceOnUse">
             <circle cx="1.5" cy="1.5" r="0.7" fill={ink} opacity="0.22" />

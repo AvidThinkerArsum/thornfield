@@ -89,7 +89,7 @@ const pricing = {
  */
 const hours = { start: "10:00", musicEnds: "22:30", lightsUp: "22:45", end: "23:00" };
 /** Evening tours: which nights, what time, how long. */
-const tour = { nights: ["Tuesday", "Wednesday", "Thursday"], at: "19:30", minutes: 40 };
+const tour = { nights: ["Monday", "Wednesday", "Thursday"], at: "18:30", minutes: 45 };
 const parking = { cars: 90, overflow: 60, overflowMonths: "July to September", shuttleMinutes: 9 };
 const ownersShort = "Maren and Tom";
 const town = "Woodinville";
@@ -150,7 +150,7 @@ export const site = {
     loft: { id: "37713508", src: pexels("37713508", 1600), alt: "A wedding dress hanging by a tall mullioned window in a bright room", by: "Alexander Mass" },
     orchard: { id: "7143718", src: pexels("7143718", 1600), alt: "A table laid with fruit under apple trees heavy with apples, on a sunny lawn", by: "Mariam Gab" },
     owners: { id: "7728690", src: pexels("7728690", 1600), alt: "Two smiling owners standing together in a field on a spring day", by: "Greta Hoffman" },
-    /** "Walk the grounds": the wide views, shown large, with the close-ups above as insets. */
+    /** "Where each scene happens": the wide views, shown large, with the close-ups above as insets. */
     orchardWide: { id: "32343728", src: pexels("32343728", 1920), alt: "From the air: diagonal rows of young green orchard trees casting long shadows across the grass", by: "Nikola Tomasic" },
     hallWide: {
       id: "34580061",
@@ -231,8 +231,8 @@ export const site = {
       at: "13:00" as ClockTime,
       label: "Getting ready",
       rail: "Getting ready",
-      place: "Loft suite and tack room",
-      line: "The loft suite: north light, a steamer, a full-length mirror and a door that locks. The other side gets the tack room.",
+      place: "The hayloft and tack room",
+      line: "The hayloft: north light, a steamer, a long mirror and a door that locks. The other side gets the tack room.",
       // the barn camera pushes in to the loft windows, and through them
       focus: { d: [1290, 660, 6] as Focus, m: [1290, 660, 6.5] as Focus },
       scene: {
@@ -319,7 +319,7 @@ export const site = {
       at: "16:30" as ClockTime,
       label: "Ceremony",
       rail: "Ceremony",
-      place: "The front lawn",
+      place: "The hedge lawn",
       line: "Fir benches down 64 ft of aisle, a string trio by the doors. If it rains, the doors roll open and you marry just inside.",
       focus: { d: [1290, 660, 6] as Focus, m: [1290, 660, 6.5] as Focus },
       scene: {
@@ -352,7 +352,7 @@ export const site = {
         move: "slide",
         shots: [
           {
-            // the wide orchard shot (the same one "Walk the grounds" shows big)
+            // the wide orchard shot (the same one "Where each scene happens" shows big)
             still: photo("32343728", "Nikola Tomasic", "From the air: diagonal rows of young green orchard trees casting long shadows across the grass"),
             d: [[0.42, 0.5, 1.16], [0.58, 0.5, 1.16]],
             m: [[0.4, 0.5, 1.02], [0.6, 0.5, 1.02]],
@@ -371,7 +371,7 @@ export const site = {
       at: "18:30" as ClockTime,
       label: "Dinner beneath the beams",
       rail: "Dinner",
-      place: "The hall",
+      place: "The threshing hall",
       line: `Dinner for up to ${pricing.maxGuests} under the timber trusses. The big doors stay open until the air cools.`,
       focus: { d: [1290, 660, 6] as Focus, m: [1290, 660, 6.5] as Focus },
       scene: {
@@ -429,7 +429,7 @@ export const site = {
       at: { sunset: 30 } as ClockTime,
       label: "First dance & dance party",
       rail: "First dance",
-      place: "West terrace, 30 × 40 ft floor",
+      place: "The sunset terrace",
       line: "Your first dance, then the band on the terrace fills the floor. The windows come on one by one, and the bulbs over the lawn.",
       // (barn camera: eases down onto the lit glass while the dance comes in over it)
       focus: { d: [1290, 900, 2.4] as Focus, m: [1290, 900, 2.2] as Focus },
@@ -535,60 +535,68 @@ export const site = {
     security: "Licensed security",
     cleaning: "Reset & haul-away",
   },
-  /** "Walk the grounds": the five spaces, in the order the day uses them (`photos.aerial` sits by the site plan). */
+  /**
+   * "Where each scene happens": the five spaces, in the order the day uses them
+   * (`photos.aerial` sits by the site plan). `short` labels the site plan.
+   */
   spaces: [
     {
       id: "loft",
-      name: "The loft suite",
+      name: "The hayloft",
+      short: "hayloft",
       when: "Getting ready",
       photo: "loft" as const,
-      capacity: "Up to 10 getting ready",
-      size: "22 × 18 ft, north light",
+      capacity: "Up to 12 getting ready",
+      size: "24 × 18 ft, two tall north windows",
       rain: "You're already inside.",
-      line: "Up the stair behind the big doors. A steamer, a full-length mirror, a sofa for the people who are mostly there for snacks.",
+      line: "Up the open stair over the big doors: a rack for the dress, a steamer, a long mirror and a window seat. The other side gets the tack room downstairs, with its own door to the lawn.",
     },
     {
       id: "lawn",
-      name: "The front lawn",
+      name: "The hedge lawn",
+      short: "hedge lawn",
       when: "Ceremony",
       photo: "lawn" as const,
       capacity: "180 seated on fir benches",
-      size: "The aisle is 64 ft of paver walk",
-      rain: "Inside the big doors; we turn the room during cocktails.",
-      line: "You face the doors, your guests face the fields. The benches are ours; so is the arbor, if you want it.",
+      size: "A 64 ft aisle, the hawthorn hedge behind",
+      rain: "Just inside the big doors; we turn the hall during cocktails.",
+      line: "You face your guests with the barn doors behind you; they sit with the hawthorn hedge at their backs. Benches, arbor and a microphone for the vows are already here.",
     },
     {
       id: "orchard",
       name: "The orchard",
+      short: "orchard",
       when: "First look & cocktail hour",
       photo: "orchard" as const,
       /** Shown large, with the close-up as an inset. */
       wide: "orchardWide" as const,
       capacity: `${pricing.maxGuests} standing, 60 at the long table`,
-      size: "40 apple and pear trees, strung with bulbs",
+      size: "38 apple and pear trees in six rows",
       rain: "The covered porch: 120 standing, heaters on.",
-      line: "The first look at the end of the rows, then cocktails under the trees while we turn the hall. Rehearsal dinners happen at the long table here, too.",
+      line: "The first look at the end of row six, then drinks under the bulbs while we turn the hall. In September the trees are heavy, and guests pick their own.",
     },
     {
       id: "hall",
-      name: "The hall",
-      when: "Dinner beneath the beams",
+      name: "The threshing hall",
+      short: "hall",
+      when: "Dinner",
       photo: "hall" as const,
       wide: "hallWide" as const,
       capacity: `${pricing.maxGuests} seated, rounds or long tables`,
-      size: "Timber posts and trusses, a gallery above",
+      size: "Fir posts, 30 ft trusses, a gallery on three sides",
       rain: "This is the rain plan.",
-      line: `Tables for ${pricing.maxGuests}, linens and the bulbs are already here. The big doors slide open on both ends when it's warm.`,
+      line: `Tables and linens for ${pricing.maxGuests}, and the brass bell Tom rings to call everyone in for dinner. The big doors roll open at both ends while the evening is warm.`,
     },
     {
       id: "terrace",
-      name: "The west terrace",
+      name: "The sunset terrace",
+      short: "terrace",
       when: "First dance & dance party",
       photo: "terrace" as const,
       capacity: "160 standing, 30 × 40 ft dance floor",
-      size: "Faces the sunset, lit to the lane",
-      rain: "The dance floor moves inside; the doors stay open.",
-      line: "Where the sun goes down behind the fields. The band sets up on the terrace, the floor fills after your first dance, and the sparkler line forms out front.",
+      size: "Faces due west, power for a full band",
+      rain: "The floor moves inside; the doors stay open.",
+      line: "Where the sun drops behind the field. The band sets up at the far end, the floor fills after your first dance, and the sparkler line forms out front.",
     },
   ],
   /** "Book with the people": in the owners' words. */

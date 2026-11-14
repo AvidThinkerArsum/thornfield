@@ -1,6 +1,6 @@
 "use client";
 
-// "Walk the grounds." A pinned horizontal walk through the five spaces, in the order the
+// "Where each scene happens." A pinned horizontal walk through the five spaces, in the order the
 // day uses them, while the site plan fills in the route. Ends on "Book a tour". The orchard
 // and the hall lead with their wide views (the close-ups become insets), any photo opens
 // full screen, and the property from the air sits on the site plan.
@@ -32,8 +32,10 @@ const minutes = (hhmm: string) => {
 };
 const TOUR_AT = clockLabel(minutes(site.tour.at));
 const short = (d: string) => d.slice(0, 3);
-const TOUR_DAYS = `${short(site.tour.nights[0])}–${short(site.tour.nights[site.tour.nights.length - 1])}`;
-const TOUR_DAYS_LONG = `${site.tour.nights[0]} to ${site.tour.nights[site.tour.nights.length - 1]}`;
+const N = site.tour.nights;
+const TOUR_DAYS = N.map(short).join(", ");
+/** "Mondays, Wednesdays and Thursdays" */
+const TOUR_DAYS_LONG = N.length > 1 ? `${N.slice(0, -1).map((d) => `${d}s`).join(", ")} and ${N[N.length - 1]}s` : `${N[0]}s`;
 
 /** A panel's words only show once it is the one in front, so a peeking panel never reads half-cut. */
 const words = (shown: boolean) => `transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`;
@@ -135,13 +137,13 @@ function TourCard({ width, shown = true }: { width?: number; shown?: boolean }) 
       <CrispStrand count={14} className="-mt-3 hidden shrink-0 sm:block" />
       <div className={`grid min-h-0 flex-1 content-between gap-4 p-5 sm:gap-6 sm:px-10 sm:pb-10 sm:pt-0 lg:grid-cols-[1.1fr_1fr] lg:content-normal lg:items-end ${words(shown)}`}>
         <div className="self-start lg:self-center">
-          <p className="eyebrow text-amber">The end of the walk</p>
+          <p className="eyebrow text-amber">Evening tours</p>
           <h3 className="display mt-3 text-[2rem] leading-[0.98] sm:mt-4 sm:text-[3.4rem]">
-            Now come walk it <em>for real.</em>
+            Walk the route <em>in person.</em>
           </h3>
           <p className="mt-4 hidden max-w-[440px] text-[15px] leading-relaxed text-linen/75 sm:block">
-            Tours run {TOUR_DAYS_LONG} at {TOUR_AT}, when the light is doing what it does at the top of this page.
-            <Sample /> {site.ownersShort} walk it with you.
+            {TOUR_DAYS_LONG} at {TOUR_AT}: hayloft to terrace in {site.tour.minutes} minutes, in the order your day would run it.
+            <Sample /> Bring your planner, your parents, your questions about the rain.
           </p>
         </div>
         {/* the tour, as a ticket */}
@@ -237,10 +239,10 @@ export function Grounds() {
   const header = (
     <div>
       <p className="eyebrow text-rose">
-        Five acres, five spaces <Sample />
+        Five acres, in the order you&apos;ll use them <Sample />
       </p>
       <h2 id="grounds-title" className="display mt-3 text-[2.5rem] leading-[0.95] sm:text-[4rem]">
-        <Words text="Walk the" /> <Words italic="grounds." delay={0.2} />
+        <Words text="Where each" /> <Words italic="scene happens." delay={0.2} />
       </h2>
     </div>
   );
