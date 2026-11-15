@@ -420,7 +420,7 @@ export function Dates() {
               }}
               className="mt-6 flex items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 text-[14px] font-bold text-ink transition hover:bg-[#f7c47d]"
             >
-              {entry?.state === "open" ? "Hold this date free for 7 days" : "Ask about this date"} <span aria-hidden>→</span>
+              {entry?.state === "open" ? `Hold this date free for ${site.holdDays} days` : "Ask about this date"} <span aria-hidden>→</span>
             </a>
           </aside>
         </div>

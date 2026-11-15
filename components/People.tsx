@@ -1,7 +1,7 @@
 "use client";
 
-// "Book with the people, not the listing." Who answers, three promises, three sample
-// reviews (always labelled), the paperwork placeholders, and where this visit came from.
+// "Two people, one clipboard." Who runs the day, three promises, three sample reviews
+// (always labelled), the paperwork placeholders, and where this visit came from.
 
 import { useEffect, useState } from "react";
 import { Sample } from "@/components/ui/Sample";
@@ -35,9 +35,9 @@ export function People() {
   return (
     <section id="people" data-tone="light" aria-labelledby="people-title" className="paper relative py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-10">
-        <p className="eyebrow text-rose">Who you&apos;d be emailing</p>
+        <p className="eyebrow text-rose">Who runs your day</p>
         <h2 id="people-title" className="display mt-4 max-w-[900px] text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-          <Words text="Book with the people," /> <Words italic="not the listing." delay={0.25} />
+          <Words text="Two people," /> <Words italic="one clipboard." delay={0.25} />
         </h2>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
@@ -61,7 +61,7 @@ export function People() {
                   {site.owners}
                   {PLACEHOLDER_PORTRAIT ? null : <Sample label="sample portrait" />}
                 </span>
-                <span className="text-right text-[12.5px] font-semibold text-ink/55">Owners, and the ones who pick up</span>
+                <span className="text-right text-[12.5px] font-semibold text-ink/55">Owners. She writes the schedule; he rings the bell.</span>
               </figcaption>
             </figure>
           </Rise>
@@ -70,7 +70,7 @@ export function People() {
             <Rise>
               <p className="display text-[1.7rem] leading-[1.25] text-ink/90 sm:text-[2.1rem]">&ldquo;{site.ownerQuote}&rdquo;</p>
               <p className="mt-4 text-[14px] font-semibold text-ink/55">
-                {site.ownersShort}, {site.town}
+                {site.ownerQuoteBy}, at the top of the lane
                 <Sample />
               </p>
             </Rise>

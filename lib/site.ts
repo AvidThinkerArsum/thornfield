@@ -92,6 +92,8 @@ const hours = { start: "10:00", musicEnds: "22:30", lightsUp: "22:45", end: "23:
 const tour = { nights: ["Monday", "Wednesday", "Thursday"], at: "18:30", minutes: 45 };
 const parking = { cars: 90, overflow: 60, overflowMonths: "July to September", shuttleMinutes: 9 };
 const ownersShort = "Maren and Tom";
+/** How long a date is held, free, while a couple decides. */
+const holdDays = 10;
 const town = "Woodinville";
 
 export const site = {
@@ -474,6 +476,7 @@ export const site = {
   hours,
   tour,
   parking,
+  holdDays,
 
   /**
    * "Not every wedding is a Saturday": Thornfield's three other ways to have the place. Each
@@ -599,25 +602,30 @@ export const site = {
       line: "Where the sun drops behind the field. The band sets up at the far end, the floor fills after your first dance, and the sparkler line forms out front.",
     },
   ],
-  /** "Book with the people": in the owners' words. */
+  /** "Two people, one clipboard": in the owners' words. */
   ownerQuote:
-    "We live at the top of the lane. One of us walks every couple through their day, and one of us is standing by the big doors when the sparklers come out.",
+    "Tom bought the place for the orchard; I talked him into the barn. Now one of us writes your run of show, the other rings the dinner bell, and both of us are on the front walk when the sparklers come out.",
+  /** Who said it (one of the owners). */
+  ownerQuoteBy: "Maren Ekholm",
   promises: [
-    { title: "A free 7-day hold.", body: "Tell us your date and it's penciled in for a week while you talk to your families. No card, no deposit, no chasing." },
     {
-      title: "You talk to whoever runs your day.",
-      body: `The person on your tour is the person by the doors at 10 pm. ${ownersShort} answer the phone themselves, and there's no events team to hand you to.`,
+      title: `A free ${holdDays}-day pencil hold.`,
+      body: `Tell us the date and it's yours for ${holdDays} days while the families weigh in. No card, no deposit, and we call you before we'd ever let it go.`,
     },
     {
-      title: "The price here is the price.",
-      body: "The estimate on this page is the number on the contract. No service charge, no admin fee, no cake-cutting fee, no surprise at the final walkthrough.",
+      title: "Your run of show is a real document.",
+      body: `Timed to the minute, sunset included, and sent to every vendor a week out. ${ownersShort} write it with you and keep the clipboard on the day.`,
+    },
+    {
+      title: "One rate card, printed.",
+      body: "The estimate on this page is the contract, line for line. No service charge, no admin fee, no cake-cutting fee, nothing added at the final walkthrough.",
     },
   ],
   /** Always shown labelled "Sample review". */
   reviews: [
-    { quote: "We changed our date twice and our guest count four times. Every answer came back the same afternoon, from the same person.", who: "A couple married in August" },
-    { quote: "It rained at 4:15. By 4:40 we were getting married just inside the doors and nobody's shoes were wet.", who: "A couple married in May" },
-    { quote: "The sparkler line down the front walk is the photo on our wall. The quote we signed was the bill we paid.", who: "A couple married in September" },
+    { quote: "The run of show had our photographer at the end of row six four minutes before the light went gold. He still talks about it.", who: "A couple married in July" },
+    { quote: "We did the Sunday Long Table for 70. Our nieces picked pears for the centerpieces and everyone was home by six.", who: "A couple married in September" },
+    { quote: "Stove Season, a week before Christmas. Frost on the hedge, cider on the porch, and not one guest went looking for a coat.", who: "A couple married in December" },
   ],
   /**
    * "What couples ask on the walk": the questions heard on nearly every tour, after the

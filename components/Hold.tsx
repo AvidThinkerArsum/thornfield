@@ -86,7 +86,7 @@ export function Hold() {
         </div>
         <div>
           <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/45">Date status</dt>
-          <dd className="font-semibold">{entry ? (entry.state === "open" ? "Open: hold for 7 days" : entry.state === "held" ? "Held: add to the waitlist" : "Booked: offer alternatives") : "Weekday: offsite pricing"}</dd>
+          <dd className="font-semibold">{entry ? (entry.state === "open" ? `Open: hold for ${site.holdDays} days` : entry.state === "held" ? "Held: add to the waitlist" : "Booked: offer alternatives") : "Weekday: offsite pricing"}</dd>
         </div>
         <div>
           <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/45">Guests</dt>
@@ -137,7 +137,7 @@ export function Hold() {
             <Words text="Come see it" /> <Words italic="in the evening light." delay={0.2} />
           </h2>
           <p className="mt-6 max-w-[440px] text-[16px] leading-relaxed text-linen/80">
-            Pick the date, say how many, and we&apos;ll hold it free for seven days while you come for a {TOUR_AT} tour.
+            Pick the date, say how many, and we&apos;ll hold it free for {site.holdDays} days while you come for a {TOUR_AT} tour.
             <Sample /> The form already knows what you checked above.
           </p>
 
@@ -252,7 +252,7 @@ export function Hold() {
                   </div>
                 </div>
                 <button type="submit" className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-[15px] font-bold text-linen transition hover:bg-ink-2">
-                  Hold my date for 7 days <span aria-hidden>→</span>
+                  Hold my date for {site.holdDays} days <span aria-hidden>→</span>
                 </button>
                 <p className="mt-3 text-center text-[12px] text-ink/50">
                   Free, no card. {site.ownersShort} reply the same day, from {site.email}.
