@@ -1,7 +1,7 @@
 "use client";
 
-// "You were going to ask." Eight real inquiry subject lines, each on a card that turns
-// over to the specific answer. The first one reads the availability data.
+// "What couples ask on the walk." Eight questions from the evening tour, each on a card
+// that turns over to the specific answer. The first one reads the availability data.
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
@@ -28,8 +28,8 @@ function letters(avail: Availability | null): Letter[] {
   const alt = avail && asked && asked.state !== "open" ? avail.alternative(asked) : null;
   const altSunset = alt ? sunset(alt.entry.date, site.lat, site.lon, site.timeZone).label : "";
   const first: Letter = {
-    subject: `Is ${ASKED_LABEL} available??`,
-    meta: "Sent 11:48 pm, from a phone",
+    subject: `Is ${ASKED_LABEL} still open?`,
+    meta: "Asked at the front gate",
     answer: !avail ? (
       <>Checking the calendar…</>
     ) :
@@ -72,10 +72,10 @@ function Card({ l, i, open, onToggle, className = "" }: { l: Letter; i: number; 
             className="group absolute inset-0 flex flex-col rounded-[20px] border border-ink/10 bg-paper p-5 text-left shadow-[0_18px_40px_-28px_rgba(31,58,46,0.45)] transition hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(31,58,46,0.55)]"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="text-[11px] font-semibold text-ink/45">To: {site.email}</span>
-              {/* a postmark */}
+              <span className="text-[11px] font-semibold text-ink/45">On the walk</span>
+              {/* a tour stub number */}
               <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-dashed border-rose/60 text-[8px] font-bold uppercase leading-tight tracking-wider text-rose/80">
-                re:
+                Q
                 <br />
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -93,7 +93,7 @@ function Card({ l, i, open, onToggle, className = "" }: { l: Letter; i: number; 
             aria-hidden={!open}
           >
             <p className="eyebrow text-amber">
-              Answered <Sample />
+              On the walk, we&apos;d say <Sample />
             </p>
             <p className="mt-3 text-[14px] leading-relaxed text-linen/90 sm:text-[15px]">{l.answer}</p>
             <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[12px] font-semibold">
@@ -133,20 +133,20 @@ export function Letters() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-10">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <p className="eyebrow text-rose">The inbox</p>
+            <p className="eyebrow text-rose">From the tour</p>
             <h2 id="letters-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-              <Words text="You were going to" /> <Words italic="ask." delay={0.25} />
+              <Words text="What couples ask" /> <Words italic="on the walk." delay={0.25} />
             </h2>
           </div>
           <Rise>
             <p className="max-w-[500px] text-[16px] leading-relaxed text-ink/75">
-              These are the subject lines every venue gets, word for word. Turn one over for the answer we&apos;d have sent back.
+              The questions we hear on nearly every tour, and roughly where on the five acres they come up. Turn a card over for the answer {site.ownersShort} give standing there.
             </p>
             <p className="mt-4 flex items-center gap-3 text-[13px] font-semibold text-ink/60" aria-live="polite">
               <span className="display text-[1.6rem] italic text-ink">
                 {all.length} of {all.length}
               </span>
-              answered before you wrote.
+              answered before you drive out.
               {turned ? <span className="text-ink/40 tabular-nums">({turned} turned over)</span> : null}
             </p>
           </Rise>

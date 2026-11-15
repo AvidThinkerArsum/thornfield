@@ -620,44 +620,45 @@ export const site = {
     { quote: "The sparkler line down the front walk is the photo on our wall. The quote we signed was the bill we paid.", who: "A couple married in September" },
   ],
   /**
-   * "You were going to ask": the inquiry subject lines, after the first (which asks about
-   * the Saturday a week before the featured date and is answered from the availability).
+   * "What couples ask on the walk": the questions heard on nearly every tour, after the
+   * first (which asks about the Saturday a week before the featured date and is answered
+   * from the availability). `meta` is where on the walk it usually comes up.
    */
   faq: [
     {
-      subject: "Can we bring our own caterer?",
-      meta: "Sent Tuesday, 2:05 pm",
-      answer: "Yes: any licensed, insured caterer, and no fee for choosing your own. There's a prep kitchen with two fridges, a three-bay sink and 40 amps.",
+      subject: "Who writes the run of show?",
+      meta: "Asked in the hayloft",
+      answer: `We do, with you. ${ownersShort.split(" ")[0]} drafts it after your first call, you mark it up at the 60-day meeting, and every vendor gets the same timed page a week out. It's the timeline at the top of this page.`,
     },
     {
       subject: "What happens if it rains?",
-      meta: "Sent in April, twice",
-      answer: "You marry just inside the big doors, and we turn the room during cocktails (about 45 minutes). No rain fee, no tent to rent.",
+      meta: "Asked twice, looking at the sky",
+      answer: "Vows move just inside the big doors and we turn the threshing hall during cocktails, about 40 minutes. We make the call with you at noon. No rain fee, no tent to rent.",
     },
     {
-      subject: "How late can the party go?",
-      meta: "Sent Friday, 10:31 pm",
-      answer: `Music until ${clock(hours.musicEnds)}, lights up at ${clock(hours.lightsUp)}, lane empty by ${clock(hours.end, true)}. It's county code, and it's why the neighbors still wave.`,
+      subject: "Can we bring our own caterer and bar?",
+      meta: "Asked in the prep kitchen",
+      answer: "Any licensed, insured caterer, and no outside-vendor fee. Bring your own beer, wine and cider; a bartender with a Washington MAST permit pours it.",
     },
     {
-      subject: "Is there parking for 150 guests?",
-      meta: "Sent Monday, 8:12 am",
-      answer: `${parking.cars} cars on the gravel, ${parking.overflow} more on the east pasture from ${parking.overflowMonths}. A shuttle from the ${town} park-and-ride takes ${parking.shuttleMinutes} minutes.`,
+      subject: "How late does it go?",
+      meta: "Asked on the terrace",
+      answer: `Music until ${clock(hours.musicEnds)}, lights up at ${clock(hours.lightsUp)}, lane empty by ${clock(hours.end, true)}. There are neighbors at the far end of the hedge, and they still bring us eggs.`,
     },
     {
-      subject: "Where do we get ready?",
-      meta: "Sent Sunday, 9:40 am",
-      answer: `The loft suite (north light, a steamer, a full-length mirror, a door that locks) and the tack room for the other side. Both yours from ${clock(hours.start, true)}.`,
+      subject: "Where do 150 guests park?",
+      meta: "Asked from the gravel lot",
+      answer: `${parking.cars} cars on the gravel and ${parking.overflow} more in the east pasture from ${parking.overflowMonths}. A shuttle from the ${town} park-and-ride takes ${parking.shuttleMinutes} minutes, and the lane attendants are in the estimate.`,
     },
     {
       subject: "Can our dog be in the ceremony?",
-      meta: "Sent with three photos of the dog",
-      answer: "Yes. Leashed, with a named human after the ceremony. The water bowl has a ribbon on it.",
+      meta: "Asked by the dog's person",
+      answer: "Yes: leashed, with a named handler after the vows. Juniper, our farm dog, stays up at the house on wedding days so yours gets the lawn.",
     },
     {
-      subject: "What's actually included in the price?",
-      meta: "Sent Wednesday, 1:17 pm",
-      answer: `Tables and chairs for ${pricing.maxGuests}, linens, the bulbs, a day-of coordinator, setup, breakdown and cleaning. Not included: food, drink, flowers, and you.`,
+      subject: "What isn't included?",
+      meta: "Asked at the end of every tour",
+      answer: "Food, drink, flowers, music, photography, and you. Tables, chairs, linens, the bulbs, the run of show, setup, reset and haul-away are already in the estimate.",
     },
   ],
   /** Midweek: the barn for planning days, team suppers and workshops. */
