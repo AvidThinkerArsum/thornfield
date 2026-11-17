@@ -1,6 +1,6 @@
 "use client";
 
-// "Is your date still free?" — the email couples send to ten venues, answered in place:
+// "Find your date, see the price." The question couples send to ten venues, answered in place:
 // 18 months of weekends from the current month (rolled in the browser, see useAvailability),
 // what each costs, what's left, and an itemized estimate.
 
@@ -221,15 +221,15 @@ export function Dates() {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow text-amber">
-              Availability <Sample label="sample data" />
+              The calendar <Sample label="sample data" />
             </p>
             <h2 id="dates-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-              <Words text="Is your date" /> <Words italic="still free?" delay={0.2} />
+              <Words text="Find your date," /> <Words italic="see the price." delay={0.2} />
             </h2>
           </div>
           <Rise>
             <p className="max-w-[520px] text-[16px] leading-relaxed text-linen/80">
-              The email you were about to send to ten venues, answered: every weekend for the next 18 months, what it costs, and what&apos;s already gone. No login, no &ldquo;request pricing.&rdquo;
+              Every Friday, Saturday and Sunday for the next 18 months, priced, with the taken ones crossed out. Move the guest count and the estimate redoes itself, line by line. It&apos;s the same rate card {site.ownersShort} print for the contract.
             </p>
           </Rise>
         </div>
@@ -334,7 +334,7 @@ export function Dates() {
                 </p>
                 {!avail ? null : !entry ? (
                   <p className="mt-3 text-[14px] leading-relaxed text-linen/75">
-                    Weddings are Friday to Sunday. Weekdays are for offsites and rehearsal dinners, from {money(site.pricing.weekday)}.
+                    Weddings run Friday to Sunday. Tuesday to Thursday the barn is for planning days, team suppers and workshops, from {money(site.pricing.weekday)}.
                   </p>
                 ) : (
                   <div className="mt-3">
@@ -418,7 +418,7 @@ export function Dates() {
                 e.preventDefault();
                 scrollToId("hold");
               }}
-              className="mt-6 flex items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 text-[14px] font-bold text-ink transition hover:bg-[#f7c47d]"
+              className="mt-6 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 text-[14px] font-bold text-ink transition hover:bg-[#f7c47d]"
             >
               {entry?.state === "open" ? `Hold this date free for ${site.holdDays} days` : "Ask about this date"} <span aria-hidden>→</span>
             </a>

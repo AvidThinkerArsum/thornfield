@@ -20,6 +20,9 @@ type Booking = {
   setFilter: (f: { day: DayFilter; season: SeasonFilter }) => void;
   tour: boolean;
   setTour: (t: boolean) => void;
+  /** The form's note, so a button elsewhere ("Ask about a midweek day") can start it. */
+  note: string;
+  setNote: (n: string) => void;
 };
 
 const Ctx = createContext<Booking | null>(null);
@@ -32,6 +35,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [day, setDay] = useState<DayFilter>(() => dayOf(site.featuredDate) ?? "sat");
   const [season, setSeason] = useState<SeasonFilter>("all");
   const [tour, setTour] = useState(false);
+  const [note, setNote] = useState("");
   const value = useMemo(
     () => ({
       date,
@@ -46,8 +50,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       },
       tour,
       setTour,
+      note,
+      setNote,
     }),
-    [date, guests, day, season, tour],
+    [date, guests, day, season, tour, note],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

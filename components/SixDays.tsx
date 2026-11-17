@@ -43,7 +43,7 @@ export function SixDays() {
   const reduce = useReducedMotion();
   const pkg = site.packages[k];
   const light = useLightPreset(pkg.light, !!reduce);
-  const { setFilter, setDate } = useBooking();
+  const { setFilter, setDate, setNote } = useBooking();
   const avail = useAvailability();
   const w = when(pkg);
 
@@ -177,6 +177,7 @@ export function SixDays() {
               href="#hold"
               onClick={(e) => {
                 e.preventDefault();
+                setNote("We're asking about a midweek day (Tuesday to Thursday) for about __ people.");
                 scrollToId("hold");
               }}
               className="inline-flex min-h-[44px] items-center justify-self-start rounded-full border border-linen/40 px-4 py-2 text-[13px] font-bold hover:bg-linen hover:text-ink"
