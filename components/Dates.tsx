@@ -246,7 +246,7 @@ export function Dates() {
                     type="button"
                     aria-pressed={day === f.id}
                     onClick={() => setFilter({ day: f.id, season })}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${day === f.id ? "bg-ink text-linen" : "bg-ink/[0.06] text-ink/70 hover:bg-ink/10"}`}
+                    className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition sm:min-h-[36px] ${day === f.id ? "bg-ink text-linen" : "bg-ink/[0.06] text-ink/70 hover:bg-ink/10"}`}
                   >
                     {f.label}
                   </button>
@@ -256,7 +256,7 @@ export function Dates() {
                   type="button"
                   aria-pressed={season === "winter"}
                   onClick={() => setFilter({ day, season: season === "winter" ? "all" : "winter" })}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${season === "winter" ? "bg-[#3b4a84] text-linen" : "bg-ink/[0.06] text-ink/70 hover:bg-ink/10"}`}
+                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition sm:min-h-[36px] ${season === "winter" ? "bg-[#3b4a84] text-linen" : "bg-ink/[0.06] text-ink/70 hover:bg-ink/10"}`}
                 >
                   Winter only
                 </button>
@@ -269,7 +269,7 @@ export function Dates() {
                   min={avail?.dates[0]?.date}
                   max={avail?.dates.at(-1)?.date}
                   onChange={(e) => jump(e.target.value)}
-                  className="rounded-full border border-ink/20 bg-paper px-3 py-1.5 text-[13px] font-semibold text-ink tabular-nums"
+                  className="min-h-[44px] rounded-full border border-ink/20 bg-paper px-3 py-1.5 text-[13px] font-semibold text-ink tabular-nums sm:min-h-[36px]"
                   aria-label="Your date"
                 />
               </label>

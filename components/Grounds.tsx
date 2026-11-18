@@ -80,7 +80,7 @@ function Panel({ i, width, shown = true, onOpen }: { i: number; width?: number; 
           type="button"
           tabIndex={tab}
           onClick={() => onOpen({ ...photo, caption: wide ? `${s.name}, wide` : s.name })}
-          className={`absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-[#11261d]/70 px-3 py-1.5 text-[12px] font-bold text-linen backdrop-blur-md transition hover:bg-[#11261d]/85 sm:right-4 sm:top-4 ${words(shown)}`}
+          className={`absolute right-3 top-3 flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#11261d]/70 px-3.5 py-1.5 text-[12px] font-bold text-linen backdrop-blur-md transition hover:bg-[#11261d]/85 sm:right-4 sm:top-4 ${words(shown)}`}
         >
           <span aria-hidden>⤢</span> {wide ? "See it wide" : "Full screen"}
         </button>
