@@ -132,7 +132,7 @@ function Headline() {
         <br />
         <em className="text-ink-2">{b}</em>
       </h1>
-      <p className="hero-rise mt-4 max-w-[430px] text-[15px] font-medium leading-relaxed text-ink/90 [animation-delay:140ms] sm:mt-5 sm:text-base">
+      <p className="hero-rise mt-4 max-w-[430px] text-[15px] font-medium leading-relaxed text-ink/90 -mx-3 rounded-2xl bg-[rgba(243,236,225,0.82)] px-3 py-2 backdrop-blur-sm sm:mx-0 sm:rounded-none sm:bg-transparent sm:p-0 sm:backdrop-blur-none [animation-delay:140ms] sm:mt-5 sm:text-base">
         <span className="sm:hidden">{site.promise.lineShort}</span>
         <span className="hidden sm:inline">{site.promise.line}</span> <span className="font-bold text-ink">Weekends from {money(FROM_PRICE)}.</span>
         <Sample />
